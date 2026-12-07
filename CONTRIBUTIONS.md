@@ -1,7 +1,5 @@
 # Assignment 2 group roster and contribution matrix
 
-The roster follows the author line in the paper *Saliency-Guided Population-Based Incremental Learning for Structural Pruning Under a Hard FLOPs Budget*. Each member should record their actual work on this assignment and add a link to their own commit, manuscript revision, or experiment record. Confirm the entries before including the matrix on page one.
-
 | Group member | Confirmed Assignment 2 contribution | Commit or artifact link |
 |---|---|---|
 | Binyam Abrha | Kaggle notebook, ImageNet-1k data loader, benchmark configuration, Colab/Kaggle runner, and reproduction entry point | [Kaggle notebook](notebooks/Kaggle.ipynb), [ImageNet loader](experiments/imagenet_data.py), [benchmark settings](experiments/configs/imagenet_benchmark.json), [Kaggle benchmark runner](experiments/run_colab_benchmark.py), [reproduction entry point](publication/reproduce.py) |
