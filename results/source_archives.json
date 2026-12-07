@@ -1,0 +1,18 @@
+{
+  "stage1": {
+    "archive": "assignment2_imagenet1k_results.zip",
+    "sha256": "c9235305760fdfebc15f78801c7c0e5a27fdf6b63bfc498b6905494a5ba1ee6b"
+  },
+  "main_search": {
+    "archive": "stage1_combined_results.zip",
+    "sha256": "f3781642c2503bdba02ef6624cb6ec03dd32d5a62a650d2c485120c6b6e85c29"
+  },
+  "l1": {
+    "archive": "stage1_l1_results.zip",
+    "sha256": "70ff333369119c13a642d345376769ce8bd204aecdb505ec285f5db5c470e12a"
+  },
+  "extended": {
+    "archive": "stage2_recovery_results.zip",
+    "sha256": "c50fffd51eb455bfe9ddd484d2dd9936143b75ec84d28801074926aa637ad9ea"
+  }
+}
