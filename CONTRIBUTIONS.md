@@ -24,12 +24,4 @@ These are the approved ownership assignments for the Assignment 2 release. Owner
 | Kibreab Chanyalew | PBIL, UMDA, and local search | [EDA loop](src/eda/base_eda.py), [PBIL](src/eda/pbil.py), [UMDA](src/eda/umda.py), [guided variants](src/eda/hybrids.py), [local search](src/eda/local_search.py), [benchmark method setup](experiments/run_final_benchmark.py) | Elite update, mutation, swap fallback, and evaluation-budget checks. |
 | Natnael Yohanes | Structural masks and FLOPs repair | [Model layouts and pruning](src/problems/pruning.py), [masked fitness](src/problems/pruning_search.py), [pruning repair](src/problems/pruning_repair.py), [budget projection](src/eda/binary_budget.py), [pruning tests](tests/test_pruning.py) | ResNet-50 channel and DeiT-Small head/FFN dependency checks, physical pruning, and FLOPs feasibility. |
 | Saron Yitbareck | Results, ablations, and statistics | [Archive collection](publication/collect.py), [merge script](publication/merge.py), [report generator](publication/report.py), [benchmark analysis](experiments/analyze_final_benchmark.py), [statistical routines](src/utils/stats.py), [results tables](results/tables/), [plots](results/plots/) | Merged counts, ablation cohorts, paired tests, and figures checked against Section 4. |
-| Sisay Tadewos | L1 baseline and accuracy recovery | [L1 pruning](src/baselines/l1_pruner.py), [short-recovery protocol](experiments/final_pruning_protocol.py), [extended recovery runner](experiments/run_recovery_v2.py), [extended recovery configuration](experiments/configs/recovery_v2.json), [recovery records](results/extended/) | Deterministic L1 masks, matched one-epoch results, and extended PBIL recovery evidence. |
-
-Each member should make their own change or commit a verification note through their GitHub account. In their own clone, they can check which identity Git will use:
-
-```bash
-git var GIT_AUTHOR_IDENT
-```
-
-Use a GitHub-verified email or the account's GitHub-provided noreply address for the author identity. The public contribution matrix needs a commit or artifact link rather than an email.
+| Sisay Tadewos | L1 baseline and accuracy recovery | [L1 pruning](src/baselines/l1_pruner.py), [short-recovery protocol](experiments/final_pruning_protocol.py), [extended recovery runner](experiments/run_recovery_v2.py), [extended recovery configuration](experiments/configs/recovery_v2.json), [recovery records](results/extended/) | Deterministic L1 masks, matched one-epoch results, and extended PBIL recovery evidence. 
