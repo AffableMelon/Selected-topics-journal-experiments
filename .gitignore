@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+runs/
+data/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.download
+*.tmp

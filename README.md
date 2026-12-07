@@ -1,0 +1,82 @@
+# FLOPs-budgeted structural pruning on ImageNet-1k
+
+Artifact for *Saliency-Guided Population-Based Incremental Learning for Structural Pruning Under a Hard FLOPs Budget*. See the [group roster and contribution evidence](CONTRIBUTIONS.md).
+
+The repository contains the custom binary PBIL and UMDA implementations, structural pruning operators, ImageNet data loader, Kaggle entry point, and a unified copy of the runs used in the paper.
+
+## Results and run counts
+
+| Cohort | Per architecture | Evaluated outcome |
+|---|---:|---|
+| Guided PBIL-LS and guided UMDA-LS | 30 independent search seeds **per method**, 300 candidate evaluations per run | Proxy fitness and structural cost. Seeds 01–03 also have one-epoch recovered Top-1. |
+| Three operator ablations | 10 paired search seeds **per variant** | Proxy fitness and structural cost. Seeds 01–03 also have one-epoch recovered Top-1. |
+| L1-Pruning | One deterministic mask, 30 training seeds | Recovered Top-1. Compare methods on the three shared recovery seeds. |
+| Selected PBIL headline masks | One mask per architecture, selected from the original seeds 01–10 | Two- and ten-epoch recovery of the same masks. |
+
+All **54,000** stochastic candidate evaluations respected the FLOPs cap. The merged [coverage table](results/tables/coverage.csv) states the exact cohort sizes. The [per-run CSV](results/tables/all_runs.csv) combines the search, ablation, and L1 records in one file. Empty Top-1 fields identify search-only runs. The [raw records](results/logs/) keep each run's recorded identity so the reported numbers can be traced to its original configuration.
+
+- [Main benchmark](results/tables/main_benchmark.csv) and [30-seed convergence SVG](results/plots/convergence_30seeds.svg)
+- [Matched L1 Top-1](results/tables/l1_matched.csv), [30-seed L1 summary](results/tables/l1_summary.csv), and [recovery boxplots](results/plots/boxplots_top1_3_recovered_seeds.svg)
+- [Ablation table](results/tables/ablations.csv) and [ablation SVG](results/plots/ablation_comparison.svg)
+- [Two-epoch headline](results/tables/headline.csv), [ten-epoch recovery](results/tables/extended_recovery.csv), and [P4 frontier](results/plots/p4_frontier.svg)
+
+This is the Assignment 2 ImageNet submission repository.
+
+The archive consolidates completed runs from multiple sessions while retaining original seeds, settings, phases, and runtime records. The archived implementation digests identify the source used for those runs. New runs record the digest of this scoped release. [Archive provenance](results/source_archives.json) lists the source ZIP checksums. Dataset and checkpoint hashes are in [the original manifest](results/manifests/stage1.json). ImageNet-1k and pretrained weights are obtained separately.
+
+## Run in Kaggle
+
+1. Upload [the Kaggle notebook](notebooks/Kaggle.ipynb) as a new notebook. Attach a ZIP of this repository as a Kaggle Dataset input. If the repository is publicly accessible and Internet is enabled, set `REPO_URL` to its GitHub clone URL instead.
+2. Use the default `MODE = "audit"` to verify the included logs and download `paper_results.zip` with the raw logs and rebuilt tables and plots. This mode uses the recorded benchmark outputs and needs neither ImageNet nor a GPU.
+3. To execute the models, attach the [ImageNet Object Localization Challenge](https://www.kaggle.com/competitions/imagenet-object-localization-challenge/data) data and choose a Tesla T4 or compatible CUDA runtime with at least 14 GiB per GPU. Enable Internet to fetch the original checkpoints, or attach `resnet50-0676ba61.pth` and `deit_small.safetensors` as a Kaggle Dataset input. The notebook checks SHA-256 before running. ImageNet competition access and terms apply.
+4. Use `MODE = "smoke"` for a small GPU pipeline test. Use `MODE = "core"` for the main, ablation, and L1 experiments. The modes `main`, `ablation`, and `l1` allow individual cohorts to run in separate sessions. Set `ARCHITECTURES` to one model to split GPU work. All phases save under `runs/` and export completed run logs to `reproduced_results.zip`.
+5. For a later session, attach your saved output and set `RESUME_FROM` to its `runs` directory or the parent containing it. Resume with the same absolute data and checkpoint paths. The original runner validates manifests and skips completed seeds. For recovery checkpoints, attach the saved `runs/` folder, which retains epoch state.
+6. `MODE = "headline"` selects the best PBIL mask among search seeds 01–10 after those seed records are available in the current run and applies the two-epoch recipe. `MODE = "extended"` uses the archived paper masks, requires two GPUs, and recovers them using the ten-epoch recipe. The CLI can also use the newly reproduced headline masks.
+
+## Local commands
+
+Install the requirements in an isolated environment with a PyTorch build appropriate for your CUDA system. The paper used Kaggle Tesla T4 GPUs and PyTorch 2.11.0+cu130. The notebooks are configured for the recorded 45% FLOPs target and data split seed 1202.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m publication.report --output runs/paper-audit
+```
+
+GPU reproduction uses the same source modules as the archived benchmark:
+
+```bash
+python -m publication.reproduce core \
+  --data-root /path/to/imagenet \
+  --resnet-checkpoint /path/to/resnet50-0676ba61.pth \
+  --deit-checkpoint /path/to/deit_small.safetensors \
+  --output runs --max-minutes 600
+```
+
+Repeat the command using the same output directory to resume. Use `headline` and then `extended` in place of `core` to reproduce the longer recovery from freshly run Stage 1 outputs. Add `--archived-masks` to the `extended` command to start from the saved paper masks instead. GPU sessions can end before all cohorts finish.
+
+```bash
+python -m publication.collect --runs runs --output runs/merged
+python -m publication.report --input runs/merged --output runs/merged
+```
+
+The report checks for the complete paper schedule. During an interrupted run, inspect the saved per-seed records and resume the missing cohorts before running the complete report. To assemble the original archives again, see `python -m publication.merge --help`.
+
+## Source layout
+
+| Location | Purpose |
+|---|---|
+| `src/eda/` | Custom optimizers and search operators |
+| `src/problems/` | Model layouts, structural slicing, FLOPs accounting, budget repair, and masked fitness |
+| `src/baselines/` | L1-Pruning baseline |
+| `experiments/` | ImageNet loader, benchmark runner, validation, recovery, and configurations |
+| `publication/` | One entry point for reproducing, collecting, and auditing the paper experiments |
+| `results/` | Merged raw logs, provenance, recovery outputs, tables, and SVGs |
+
+The optimizer is custom Python/NumPy code. PyTorch and timm provide the models and execution. SciPy is used for statistical reporting.
+
+## Submission and availability
+
+The detailed paper guideline asks for an artifact availability statement. Use the confirmed GitHub URL and a release or commit ID. Add a DOI only if the artifact is deposited with an archival service.
+
+The Assignment 2 submission checklist also calls for source code, dataset loaders, and 30-run logs in the group's GitHub Classroom repository, plus the roster/contribution matrix and a separate editable Overleaf link. Push the Git history to the group's assigned remote to retain authorship. See the [rubric evidence map](SUBMISSION.md) for the covered items and remaining submission tasks.
