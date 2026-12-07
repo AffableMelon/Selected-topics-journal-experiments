@@ -1,0 +1,36 @@
+{
+  "algorithm": "guided_pbil_ls",
+  "target": 0.45,
+  "start_from": "pretrained",
+  "round_epochs": 10,
+  "batch_per_gpu": 64,
+  "reference_global_batch": 128,
+  "seed": 2026,
+  "monitor_images": 10000,
+  "calibration_images": 1000,
+  "calibration_batch": 32,
+  "crop_scale": [0.35, 1.0],
+  "gpu_decode": true,
+  "num_workers": 4,
+  "distillation": {"alpha": 0.7, "temperature": 1.0, "label_smoothing": 0.1, "feature_weight": 1.0},
+  "reconstruction": {"enabled": true, "ridge": 0.001},
+  "architectures": {
+    "resnet50": {
+      "optimizer": "sgd", "lr": 0.02, "momentum": 0.9, "nesterov": true,
+      "weight_decay": 5e-05, "warmup_steps": 500,
+      "feature_layers": ["layer1", "layer2", "layer3", "layer4"]
+    },
+    "deit_small": {
+      "optimizer": "adamw", "lr": 0.00015, "betas": [0.9, 0.999],
+      "weight_decay": 0.05, "warmup_steps": 1000,
+      "feature_layers": ["blocks.2", "blocks.5", "blocks.8", "blocks.11"]
+    }
+  },
+  "smoke": {
+    "round_epochs": 2,
+    "steps_per_epoch": 5,
+    "monitor_images": 500,
+    "calibration_images": 128,
+    "validation_sample_limit": 1000
+  }
+}
