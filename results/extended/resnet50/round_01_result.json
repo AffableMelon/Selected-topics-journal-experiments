@@ -1,0 +1,104 @@
+{
+  "architecture": "resnet50",
+  "family": "CNN",
+  "round": 1,
+  "smoke": false,
+  "selected_seed": 6,
+  "start_from": "pretrained",
+  "repair": "least-squares reconstruction + batch-norm recalibration",
+  "prior_epochs": 0.0,
+  "cumulative_epochs": 10.0,
+  "dense_top1_pct": 75.858,
+  "pruned_top1_pct": 75.064,
+  "delta_top1_pp": -0.7940000000000111,
+  "flops_reduction_pct": 45.009591150103454,
+  "parameter_reduction_pct": 42.71941671474215,
+  "dense_latency_ms": 78.23339050082723,
+  "pruned_latency_ms": 81.91762200112862,
+  "speedup": 0.9550251654003014,
+  "validation_images": 50000,
+  "p4_met": true,
+  "monitor_history": [
+    {
+      "epoch": 1,
+      "loss": 1.7511516159994964,
+      "seconds": 6220.3112255119995,
+      "images_per_second": 204.33704262046462,
+      "lr": 0.019553806906397644,
+      "monitor_top1_pct": 68.06
+    },
+    {
+      "epoch": 2,
+      "loss": 1.4121921812059417,
+      "seconds": 6216.6911974409995,
+      "images_per_second": 204.4560296839584,
+      "lr": 0.018164457559564754,
+      "monitor_top1_pct": 71.66
+    },
+    {
+      "epoch": 3,
+      "loss": 1.28786043318857,
+      "seconds": 6180.698686655,
+      "images_per_second": 205.64665330545148,
+      "lr": 0.015969053961666965,
+      "monitor_top1_pct": 73.65
+    },
+    {
+      "epoch": 4,
+      "loss": 1.1947285293932528,
+      "seconds": 6181.837832937999,
+      "images_per_second": 205.60875816373877,
+      "lr": 0.013183766069188727,
+      "monitor_top1_pct": 74.63
+    },
+    {
+      "epoch": 5,
+      "loss": 1.1116188318227593,
+      "seconds": 6205.658896466,
+      "images_per_second": 204.8195076793267,
+      "lr": 0.010084262368551469,
+      "monitor_top1_pct": 76.84
+    },
+    {
+      "epoch": 6,
+      "loss": 1.03465380711858,
+      "seconds": 6057.213936826,
+      "images_per_second": 209.8390470035188,
+      "lr": 0.006976132709206704,
+      "monitor_top1_pct": 77.94
+    },
+    {
+      "epoch": 7,
+      "loss": 0.9697893063947634,
+      "seconds": 6093.780980501,
+      "images_per_second": 208.57986266114563,
+      "lr": 0.004166481674762005,
+      "monitor_top1_pct": 79.06
+    },
+    {
+      "epoch": 8,
+      "loss": 0.918868603663142,
+      "seconds": 6063.387169700001,
+      "images_per_second": 209.6254064645005,
+      "lr": 0.0019334444499041704,
+      "monitor_top1_pct": 79.82
+    },
+    {
+      "epoch": 9,
+      "loss": 0.8871599241565962,
+      "seconds": 6069.466358982001,
+      "images_per_second": 209.41544525064057,
+      "lr": 0.0004973263730292322,
+      "monitor_top1_pct": 80.06
+    },
+    {
+      "epoch": 10,
+      "loss": 0.8730106841641491,
+      "seconds": 6061.485591147,
+      "images_per_second": 209.691169085083,
+      "lr": 5.844046357950106e-09,
+      "monitor_top1_pct": 80.17
+    }
+  ],
+  "training_seconds": 61350.531876168
+}

@@ -1,0 +1,17 @@
+{
+  "architecture": "resnet50",
+  "start_from": "pretrained",
+  "selected_seed": 6,
+  "monitor_images": 10000,
+  "calibration_images": 1000,
+  "training_pool_images": 1271167,
+  "prior_epochs": 0.0,
+  "monitor_unrepaired_pct": 0.28,
+  "monitor_bn_recalibrated_pct": 31.53,
+  "repair": "least-squares reconstruction + batch-norm recalibration",
+  "reconstructed_layers": 32,
+  "reconstruction_seconds": 93.39061692100222,
+  "monitor_reconstructed_pct": 51.45,
+  "monitor_top1_pct": 51.45,
+  "seconds": 215.0728705040019
+}

@@ -1,0 +1,95 @@
+{
+  "architecture": "deit_small",
+  "round": 1,
+  "epochs": 10,
+  "steps_per_epoch": 9930,
+  "world_size": 2,
+  "global_batch": 128,
+  "learning_rate": 0.00015,
+  "optimizer_updates": 99261,
+  "seconds": 38530.86885697,
+  "images_per_epoch": 1271040,
+  "training_pool_images": 1271167,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.5115945406910876,
+      "seconds": 3857.814570839,
+      "images_per_second": 329.4715120855519,
+      "lr": 0.00014696626887571415,
+      "monitor_top1_pct": 75.36
+    },
+    {
+      "epoch": 2,
+      "loss": 1.2509807913204936,
+      "seconds": 3830.2875546699997,
+      "images_per_second": 331.83931541910226,
+      "lr": 0.00013678750733265175,
+      "monitor_top1_pct": 76.41
+    },
+    {
+      "epoch": 3,
+      "loss": 1.1719758032792045,
+      "seconds": 3818.844949773,
+      "images_per_second": 332.83362291929484,
+      "lr": 0.00012044542245177722,
+      "monitor_top1_pct": 77.6
+    },
+    {
+      "epoch": 4,
+      "loss": 1.0997654479796073,
+      "seconds": 3825.969446142999,
+      "images_per_second": 332.21383962732614,
+      "lr": 9.95668848626225e-05,
+      "monitor_top1_pct": 78.18
+    },
+    {
+      "epoch": 5,
+      "loss": 1.029793023823011,
+      "seconds": 3846.751400741001,
+      "images_per_second": 330.419064708772,
+      "lr": 7.62367662780587e-05,
+      "monitor_top1_pct": 79.5
+    },
+    {
+      "epoch": 6,
+      "loss": 0.9589496593340886,
+      "seconds": 3811.7841615570032,
+      "images_per_second": 333.45014988488145,
+      "lr": 5.278551756693845e-05,
+      "monitor_top1_pct": 80.37
+    },
+    {
+      "epoch": 7,
+      "loss": 0.8986453022721551,
+      "seconds": 3829.0486611809974,
+      "images_per_second": 331.9466824451303,
+      "lr": 3.1548702060172886e-05,
+      "monitor_top1_pct": 81.48
+    },
+    {
+      "epoch": 8,
+      "loss": 0.8511062791100201,
+      "seconds": 3812.807651459003,
+      "images_per_second": 333.36064029184,
+      "lr": 1.4649405832313757e-05,
+      "monitor_top1_pct": 81.96
+    },
+    {
+      "epoch": 9,
+      "loss": 0.8188494264539274,
+      "seconds": 3935.606279323998,
+      "images_per_second": 322.9591350835839,
+      "lr": 3.77141881531218e-06,
+      "monitor_top1_pct": 82.41
+    },
+    {
+      "epoch": 10,
+      "loss": 0.8049302637997231,
+      "seconds": 3961.9541812830003,
+      "images_per_second": 320.81138292931973,
+      "lr": 5.825767323552888e-11,
+      "monitor_top1_pct": 82.42
+    }
+  ]
+}
