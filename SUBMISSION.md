@@ -12,4 +12,4 @@ This repository accompanies the Top-Journal Quality Paper Submission on Nature-I
 | Component ablations | [Ablation comparison](results/tables/ablations.csv) covers three variants over the original ten search seeds and three matched recovery seeds. |
 | Group roster and contribution matrix | [CONTRIBUTIONS.md](CONTRIBUTIONS.md) lists the paper roster, Assignment 2 contributions, and supporting artifact links. |
 
-The paper PDF, slide deck, and editable Overleaf link are separate submission items. Publish this repository to the group's assigned GitHub Classroom destination. Cite the actual release or commit in the paper's artifact availability section after publishing.
+
