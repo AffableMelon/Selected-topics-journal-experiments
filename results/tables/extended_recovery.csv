@@ -1,0 +1,3 @@
+Architecture,Family,Round,Training epochs,Dense Top-1 (%),Pruned Top-1 (%),ΔTop-1 (pp),FLOPs ↓ (%),Speed-up (×),P4,Decides P4
+ResNet-50,CNN,1,10.0,75.858,75.064,-0.7940000000000111,45.009591150103454,0.9550251654003014,Met,True
+DeiT-Small,ViT,1,10.0,79.83,76.948,-2.882000000000005,45.00066353513708,1.2145058047958108,Not met,True

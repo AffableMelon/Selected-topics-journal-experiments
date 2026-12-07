@@ -1,0 +1,3 @@
+cell,recovery_runs,distinct_masks,mean_top1_pct,sd_top1_pp,best_top1_pct,flops_reduction_pct
+resnet50_45,30,1,62.80866666666667,0.13771768557284303,63.014,45.00175966147513
+deit_small_45,30,1,60.635,0.09420410709254369,60.792,45.001760149415645
