@@ -1,0 +1,84 @@
+{
+  "dataset": "imagenet1k",
+  "architectures": [
+    "resnet50",
+    "deit_small"
+  ],
+  "target_reductions": [
+    0.45
+  ],
+  "p4_target": 0.45,
+  "algorithms": [
+    "guided_pbil_ls",
+    "guided_umda_ls",
+    "l1_pruner"
+  ],
+  "ablations": [
+    "V1_no_prior",
+    "V2_no_guided_repair",
+    "V3_no_local_search"
+  ],
+  "seeds": "1-10",
+  "recovery_seeds": 3,
+  "max_evals": 300,
+  "pop_size": 20,
+  "selection_ratio": 0.3,
+  "dataset_root": "data/raw/imagenet",
+  "split_seed": 1202,
+  "num_classes": 1000,
+  "input_size": 224,
+  "batch_size": 64,
+  "calibration_images": 256,
+  "search_images": 1000,
+  "validation_images": 50000,
+  "device": "cuda",
+  "workers": 1,
+  "cpu_threads": 4,
+  "dense_recovery": false,
+  "recovery": {
+    "images_per_class": 64,
+    "epochs": 1,
+    "microbatch_size": 64,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_steps": 50,
+    "crop_scale": [
+      0.35,
+      1.0
+    ],
+    "distillation": {
+      "alpha": 0.7,
+      "temperature": 1.0
+    },
+    "num_workers": 4,
+    "pin_memory": true
+  },
+  "final_recovery": {
+    "images_per_class": 640,
+    "epochs": 2,
+    "microbatch_size": 64,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_steps": 200,
+    "distillation": {
+      "alpha": 0.7,
+      "temperature": 1.0
+    }
+  },
+  "latency": {
+    "warmup": 50,
+    "timed": 200
+  },
+  "smoke": {
+    "max_evals": 22,
+    "algorithms": [
+      "guided_pbil_ls"
+    ],
+    "recovery_batches": 2,
+    "warmup": 5,
+    "timed": 10,
+    "gpu_peak_limit_mib": 14500,
+    "dense_top1_floor_pct": 72,
+    "validation_sample_limit": 1000
+  }
+}
