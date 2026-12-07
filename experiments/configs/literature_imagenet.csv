@@ -1,0 +1,23 @@
+method,strand,family,model,base_top1,pruned_top1,delta_pp,flops_reduction_pct,source
+BCNetV2,DF,CNN,ResNet-50,77.50,77.30,-0.20,51.0,Review Table 5
+SABOPruner,DF,CNN,ResNet-50,76.15,75.32,-0.83,46.3,Review Table 5
+PSE-Net,DF,CNN,ResNet-50,77.60,77.30,-0.30,51.0,Review Table 5
+FC-ABC,DF,CNN,ResNet-50,76.15,75.50,-0.65,50.2,Review Table 5
+FNP,DF,CNN,ResNet-50,76.60,75.10,-1.50,52.9,Review Table 5
+Isomorphic,NP,CNN,ResNet-50,76.13,75.91,-0.22,50.1,Review Table 5
+DepGraph,NP,CNN,ResNet-50,76.15,75.83,-0.32,51.8,Review Table 5
+OTOv2,NP,CNN,ResNet-50,76.10,75.20,-0.90,62.7,Review Table 5
+STP,NP,CNN,ResNet-50,76.15,75.68,-0.47,65.0,Review Table 5
+Auto-Train-Once,NP,CNN,ResNet-50,76.13,76.59,0.46,55.2,Review Table 5
+TPP,NP,CNN,ResNet-50,76.13,75.60,-0.53,56.7,Review Table 5
+MDP,NP,CNN,ResNet-50,76.20,74.80,-1.40,73.0,Review Table 5
+FC-ABC,DF,ViT,ViT-B,80.84,76.95,-3.89,45.5,Review Table 6
+SnapViT,DF,ViT,DeiT-B,81.80,82.60,0.80,50.0,Review Table 6
+SFPK,NP,ViT,DeiT-T,72.20,71.60,-0.60,48.3,Review Table 6
+Isomorphic,NP,ViT,DeiT-B,83.32,82.41,-0.91,76.4,Review Table 6
+DepGraph,NP,ViT,ViT-B/16,81.07,79.58,-1.49,40.9,Review Table 6
+NViT,NP,ViT,DeiT-B,83.36,83.29,-0.07,61.1,Review Table 6
+OFB,NP,ViT,DeiT-B,81.80,81.70,-0.10,50.6,Review Table 6
+GOHSP,NP,ViT,DeiT-S,79.90,79.86,-0.04,39.0,Review Table 6
+PRANCE,NP,ViT,DeiT-B,81.80,81.77,-0.03,41.0,Review Table 6
+VBP,NP,ViT,DeiT-B,81.73,80.67,-1.06,34.9,Review Table 6
