@@ -19,6 +19,7 @@ class MaskedPruningProblem(StructuralPruningProblem):
         super().__init__(*args, **kwargs)
         self.class_indices = torch.as_tensor(class_indices, dtype=torch.long, device=self.device)
         self._active = False
+        self._bypass_gates = False
         self._gates = ()
         self._norms = [module for module in self.model.modules() if isinstance(module, nn.BatchNorm2d)]
 
@@ -30,16 +31,32 @@ class MaskedPruningProblem(StructuralPruningProblem):
 
     def _gate_channels(self, bank):
         def hook(_module, _inputs, output):
-            output.mul_(self._gates[bank][None, :, None, None])
+            if self._bypass_gates:
+                return None
+            gate = self._gates[bank][None, :, None, None].to(dtype=output.dtype)
+            if torch.is_grad_enabled():
+                return output * gate
+            output.mul_(gate)
+
         return hook
 
     def _gate_features(self, bank, unit_width=1):
         def hook(_module, inputs):
+            if self._bypass_gates:
+                return None
             features = inputs[0]
+            gate = self._gates[bank].to(dtype=features.dtype)
+            if torch.is_grad_enabled():
+                if unit_width == 1:
+                    scaled = features * gate
+                else:
+                    scaled = (features.unflatten(-1, (-1, unit_width)) * gate[:, None]).flatten(-2)
+                return (scaled,) if len(inputs) == 1 else (scaled, *inputs[1:])
             if unit_width == 1:
-                features.mul_(self._gates[bank])
+                features.mul_(gate)
             else:
-                features.unflatten(-1, (-1, unit_width)).mul_(self._gates[bank][:, None])
+                features.unflatten(-1, (-1, unit_width)).mul_(gate[:, None])
+
         return hook
 
     @contextmanager
