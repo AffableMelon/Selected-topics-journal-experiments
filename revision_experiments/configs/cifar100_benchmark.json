@@ -1,0 +1,88 @@
+{
+  "dataset": "cifar100",
+  "num_classes": 100,
+  "input_size": 224,
+  "split_seed": 1202,
+  "calibration_images": 256,
+  "search_images": 1000,
+  "batch_size": 64,
+  "architectures": [
+    "resnet50",
+    "deit_small"
+  ],
+  "target_reductions": [
+    0.30,
+    0.50,
+    0.70
+  ],
+  "ablation_target_reduction": 0.50,
+  "hybrid_target_reduction": 0.70,
+  "seeds": "1-15",
+  "search": {
+    "max_evals": 300,
+    "pop_size": 20,
+    "selection_ratio": 0.3,
+    "learning_rate": 0.15,
+    "mutation_prob": 0.02,
+    "mutation_shift": 0.05,
+    "ls_top_k": 1,
+    "ls_budget_fraction": 0.2,
+    "ls_max_scans_per_generation": 1,
+    "soft_penalty_gamma": 100.0,
+    "min_bank_ratio": 0.05,
+    "fisher_calibration_batches": 4,
+    "de_fraction": 0.4,
+    "de_F": 0.5,
+    "de_CR": 0.7,
+    "sa_steps_per_generation": 4,
+    "sa_t0": 1.0,
+    "sa_cooling": 0.9,
+    "sa_t_min": 0.001
+  },
+  "dense_training": {
+    "epochs": 20,
+    "batch_size": 64,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_steps": 200,
+    "label_smoothing": 0.1,
+    "crop_scale": [0.35, 1.0],
+    "num_workers": 2,
+    "pin_memory": true
+  },
+  "recovery": {
+    "epochs": 5,
+    "batch_size": 64,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_steps": 100,
+    "label_smoothing": 0.0,
+    "crop_scale": [0.35, 1.0],
+    "distillation": {
+      "alpha": 0.7,
+      "temperature": 1.0
+    },
+    "num_workers": 2,
+    "pin_memory": true
+  },
+  "latency": {
+    "batch_size": 64,
+    "warmup": 50,
+    "timed": 200
+  },
+  "smoke": {
+    "dense_epochs": 1,
+    "dense_batch_limit": 2,
+    "calibration_images": 16,
+    "search_images": 16,
+    "max_evals": 40,
+    "pop_size": 20,
+    "recovery_epochs": 1,
+    "recovery_batch_limit": 2,
+    "eval_batch_limit": 2,
+    "latency_batch_size": 8,
+    "latency_warmup": 2,
+    "latency_timed": 5,
+    "seeds": "1"
+  }
+}
