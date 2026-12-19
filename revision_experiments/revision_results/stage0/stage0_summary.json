@@ -1,0 +1,24 @@
+{
+  "dataset": "cifar100",
+  "kaggle_stage0_source": "https://www.kaggle.com/code/kibreabc/stage-0",
+  "stage0_splits_sha256": "8e1caeec44925f7add1bb08c8ae413b7740c56149931dc31b9d97a6184276d96",
+  "dense_models": {
+    "resnet50": {
+      "top1_pct": 83.83,
+      "top5_pct": 96.57,
+      "gflops": 8.174682112,
+      "parameters_m": 23.712932,
+      "latency_ms": 65.99390100001301,
+      "checkpoint_sha256": "c8bd7895c9ab6f95eecededfd8337faf411511526b2a6e8d6d413989d6d87335"
+    },
+    "deit_small": {
+      "top1_pct": 86.93,
+      "top5_pct": 97.21,
+      "gflops": 9.197073408,
+      "parameters_m": 21.704164,
+      "latency_ms": 52.525860499997634,
+      "checkpoint_sha256": "4237c6a67f65bb6d50e89b9cbe36c147da8824ed4da0a28b70f9d4bac2f80453"
+    }
+  },
+  "note": "Raw dense .pt checkpoints (~200 MB) and splits.json live on Kaggle stage-0 output and are verified via SHA-256 across all Stage 1 and Stage 2 records."
+}
