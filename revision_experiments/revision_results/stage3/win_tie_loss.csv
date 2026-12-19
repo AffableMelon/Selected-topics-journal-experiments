@@ -1,0 +1,5 @@
+baseline,baseline_label,cells_compared,wins_raw_p05,ties_raw_p05,losses_raw_p05,wtl_raw,wins_holm_p05,ties_holm_p05,losses_holm_p05,wtl_holm
+random_pruning,Random Layer Pruning,6,6,0,0,6/0/0,6,0,0,6/0/0
+fpgm,FPGM,6,5,1,0,5/1/0,5,1,0,5/1/0
+taylor_depgraph,Taylor / DepGraph,6,2,0,4,2/0/4,2,0,4,2/0/4
+lamp,LAMP,6,6,0,0,6/0/0,6,0,0,6/0/0

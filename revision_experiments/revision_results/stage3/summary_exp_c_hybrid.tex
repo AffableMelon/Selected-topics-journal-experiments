@@ -1,0 +1,21 @@
+% Experiment C: Hybridization Ablation (PBIL + DE/rand/1/bin vs SA at >=70% FLOPs Reduction)
+\begin{table*}[t]
+\centering
+\caption{Hybridization ablation at $\ge 70\%$ FLOPs reduction on CIFAR-100 across 15 seeds (Mean $\pm$ SD). Wilcoxon $p$-values compare each hybrid against SG-PBIL-LS (Holm-Bonferroni corrected within cell).}
+\label{tab:cifar100_exp_c_hybrid}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Cell & Variant & Top-1 (\%) & Top-5 (\%) & FLOPs (G) & Params (M) & Latency (ms) & $\Delta$ Top-1 vs SG (pp) & Holm $p$ \\
+\midrule
+deit\_small\_70 & SG-PBIL-LS & 70.32 $\pm$ 0.92 & 92.46 $\pm$ 0.46 & 2.759 $\pm$ 0.000 & 6.85 $\pm$ 0.00 & 37.96 $\pm$ 1.73 & -- & -- \\
+deit\_small\_70 & PBIL + DE/rand/1/bin & 70.81 $\pm$ 1.75 & 92.60 $\pm$ 0.77 & 2.759 $\pm$ 0.000 & 6.85 $\pm$ 0.00 & 37.01 $\pm$ 1.64 & +0.49 & 0.5663 \\
+deit\_small\_70 & PBIL + SA & 69.99 $\pm$ 1.14 & 92.20 $\pm$ 0.53 & 2.759 $\pm$ 0.000 & 6.85 $\pm$ 0.00 & 37.07 $\pm$ 1.62 & -0.33 & 0.5995 \\
+\midrule
+resnet50\_70 & SG-PBIL-LS & 73.60 $\pm$ 0.54 & 93.60 $\pm$ 0.26 & 2.451 $\pm$ 0.001 & 7.62 $\pm$ 0.21 & 59.45 $\pm$ 4.82 & -- & -- \\
+resnet50\_70 & PBIL + DE/rand/1/bin & 73.45 $\pm$ 0.46 & 93.63 $\pm$ 0.18 & 2.452 $\pm$ 0.000 & 7.64 $\pm$ 0.20 & 59.96 $\pm$ 5.65 & -0.14 & 0.9257 \\
+resnet50\_70 & PBIL + SA & 73.61 $\pm$ 0.58 & 93.58 $\pm$ 0.25 & 2.450 $\pm$ 0.003 & 7.67 $\pm$ 0.23 & 59.55 $\pm$ 5.29 & +0.02 & 0.9453 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
