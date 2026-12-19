@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 runs/
+outputs/
 data/
 checkpoints/
 *.pt
@@ -10,3 +11,7 @@ checkpoints/
 *.safetensors
 *.download
 *.tmp
+*.zip
+kaggle_notebooks_team/
+kaggle_notebooks_v2/
+kaggle_notebooks_v3/
