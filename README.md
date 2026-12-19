@@ -71,7 +71,18 @@ The report checks for the complete paper schedule. During an interrupted run, in
 | `src/baselines/` | L1-Pruning baseline |
 | `experiments/` | ImageNet loader, benchmark runner, validation, recovery, and configurations |
 | `publication/` | One entry point for reproducing, collecting, and auditing the paper experiments |
+| `revision_experiments/` | Phase 2 CIFAR-100 revision pipeline (Fisher/Taylor saliency, Knapsack projection, SOTA baselines, ablations, DE/SA hybrids, Wilcoxon/Holm stats) |
 | `results/` | Merged raw logs, provenance, recovery outputs, tables, and SVGs |
+
+## Phase 2 Revision (`revision_experiments/`)
+
+See [the Kaggle T4 runbook](revision_experiments/KAGGLE_RUNBOOK.md) for the multi-session CIFAR-100 revision benchmark addressing Phase 2 feedback:
+
+- **Second-Order Taylor / Fisher Saliency & Hard Knapsack Projection:** [second_order_saliency.py](revision_experiments/second_order_saliency.py) computes coupled-bank $|g_j| + \frac{1}{2}\mathbb{E}[g_j^2]$ saliency; [binary_budget.py](src/eda/binary_budget.py) and [pruning_repair.py](src/problems/pruning_repair.py) apply fractional 0–1 Knapsack FLOPs projection with a hard layer-collapse barrier (`min_bank_counts`).
+- **Experiment A (SOTA Baselines, 15 seeds):** Compares `sg_pbil_ls` against `random_pruning`, `fpgm`, `taylor_depgraph`, and `lamp` at 30%, 50%, and 70% FLOPs reduction on `resnet50` and `deit_small`.
+- **Experiment B (4-Row Component Ablation, 15 seeds):** Isolates uniform vs. Fisher-saliency init and soft FLOPs penalty vs. hard Knapsack repair at 50% FLOPs reduction.
+- **Experiment C (Hybridization Ablation, 15 seeds):** Compares `PBIL_DE` (`DE/rand/1/bin`) and `PBIL_SA` (`SA`) in [hybrids.py](src/eda/hybrids.py) against `sg_pbil_ls` at 70% FLOPs reduction.
+- **Statistical Reporting:** [stage3_aggregate_and_stats.py](revision_experiments/stage3_aggregate_and_stats.py) verifies SHA-256 manifests and exports Mean ± SD, paired Wilcoxon + Holm-Bonferroni $p$-values, and Win/Tie/Loss LaTeX/CSV tables (`summary_exp_a.tex`, `summary_exp_b.tex`, `summary_exp_c_hybrid.tex`, `win_tie_loss.tex`).
 
 The optimizer is custom Python/NumPy code. PyTorch and timm provide the models and execution. SciPy is used for statistical reporting.
 
