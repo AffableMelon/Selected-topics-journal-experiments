@@ -1,0 +1,16 @@
+% Win / Tie / Loss Summary Table (SG-PBIL-LS vs Baselines, Wilcoxon p < 0.05)
+\begin{table}[t]
+\centering
+\caption{Win / Tie / Loss (+/=/$-$) of SG-PBIL-LS against each baseline across all (Architecture $\times$ FLOPs Target) cells at Wilcoxon $p < 0.05$.}
+\label{tab:cifar100_wtl}
+\begin{tabular}{lccc}
+\toprule
+Baseline & Cells & W/T/L (Raw $p<0.05$) & W/T/L (Holm $p<0.05$) \\
+\midrule
+Random Layer Pruning & 6 & 6/0/0 & 6/0/0 \\
+FPGM & 6 & 5/1/0 & 5/1/0 \\
+Taylor / DepGraph & 6 & 2/0/4 & 2/0/4 \\
+LAMP & 6 & 6/0/0 & 6/0/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
