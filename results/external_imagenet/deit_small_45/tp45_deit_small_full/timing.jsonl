@@ -1,0 +1,8 @@
+{"stage": "index", "seconds": 8.93095775499998, "devices": 1, "active_device_hours": 0.002480821598611106, "exit_code": 0}
+{"stage": "mask", "seconds": 433.049637863, "devices": 1, "active_device_hours": 0.12029156607305555, "exit_code": 0}
+{"stage": "prepare", "seconds": 237.023224583, "devices": 1, "active_device_hours": 0.0658397846063889, "exit_code": 0}
+{"stage": "train", "seconds": 39334.373491547, "devices": 2, "active_device_hours": 21.85242971752611, "exit_code": 0}
+{"stage": "index", "seconds": 11.193783346000004, "devices": 1, "active_device_hours": 0.003109384262777779, "exit_code": 0}
+{"stage": "mask", "seconds": 8.247632360000011, "devices": 1, "active_device_hours": 0.002291008988888892, "exit_code": 0}
+{"stage": "train", "seconds": 39692.201449749, "devices": 2, "active_device_hours": 22.051223027638333, "exit_code": 0}
+{"stage": "validation", "seconds": 1319.251345853998, "devices": 1, "active_device_hours": 0.36645870718166607, "exit_code": 0}

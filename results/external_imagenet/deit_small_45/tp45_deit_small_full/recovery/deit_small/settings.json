@@ -1,0 +1,66 @@
+{
+  "plan": {
+    "algorithm": "tp_taylor",
+    "target": 0.45,
+    "start_from": "pretrained",
+    "round_epochs": 10,
+    "batch_per_gpu": 64,
+    "reference_global_batch": 128,
+    "seed": 2026,
+    "monitor_images": 10000,
+    "calibration_images": 1000,
+    "calibration_batch": 32,
+    "crop_scale": [
+      0.35,
+      1.0
+    ],
+    "gpu_decode": true,
+    "num_workers": 4,
+    "distillation": {
+      "alpha": 0.7,
+      "temperature": 1.0,
+      "label_smoothing": 0.1,
+      "feature_weight": 1.0
+    },
+    "reconstruction": {
+      "enabled": true,
+      "ridge": 0.001
+    },
+    "architectures": {
+      "resnet50": {
+        "optimizer": "sgd",
+        "lr": 0.02,
+        "momentum": 0.9,
+        "nesterov": true,
+        "weight_decay": 5e-05,
+        "warmup_steps": 500,
+        "feature_layers": [
+          "layer1",
+          "layer2",
+          "layer3",
+          "layer4"
+        ]
+      },
+      "deit_small": {
+        "optimizer": "adamw",
+        "lr": 0.00015,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "weight_decay": 0.05,
+        "warmup_steps": 1000,
+        "feature_layers": [
+          "blocks.2",
+          "blocks.5",
+          "blocks.8",
+          "blocks.11"
+        ]
+      }
+    }
+  },
+  "smoke": false,
+  "stage1_run_identity": "bc5d7ea6a0a7b28e37cbc80b0bd8c871899324acb8cb53b3192df3a8197c832a",
+  "selected_seed": 2026,
+  "mask_sha256": "f3bc9bdac96d2e67126ee85dc85b3099ccc6298f964b919d34e23ec7ff37522c"
+}

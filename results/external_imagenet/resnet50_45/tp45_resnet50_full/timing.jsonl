@@ -1,0 +1,11 @@
+{"stage": "index", "seconds": 4.571770935000018, "devices": 1, "active_device_hours": 0.0012699363708333384, "exit_code": 0}
+{"stage": "mask", "seconds": 375.87435394199997, "devices": 1, "active_device_hours": 0.10440954276166665, "exit_code": 0}
+{"stage": "prepare", "seconds": 280.58394075700005, "devices": 1, "active_device_hours": 0.07793998354361112, "exit_code": 0}
+{"stage": "train", "seconds": 33046.752989985, "devices": 2, "active_device_hours": 18.359307216658333, "exit_code": 0}
+{"stage": "index", "seconds": 3.3828280380000137, "devices": 1, "active_device_hours": 0.0009396744550000039, "exit_code": 0}
+{"stage": "mask", "seconds": 8.45315950700001, "devices": 1, "active_device_hours": 0.002348099863055558, "exit_code": 0}
+{"stage": "train", "seconds": 30561.43641598, "devices": 2, "active_device_hours": 16.978575786655554, "exit_code": 0}
+{"stage": "index", "seconds": 10.494613267999966, "devices": 1, "active_device_hours": 0.0029151703522222127, "exit_code": 0}
+{"stage": "mask", "seconds": 8.210489311000003, "devices": 1, "active_device_hours": 0.0022806914752777786, "exit_code": 0}
+{"stage": "train", "seconds": 40869.020745577, "devices": 2, "active_device_hours": 22.705011525320554, "exit_code": 0}
+{"stage": "validation", "seconds": 1231.7026037870019, "devices": 1, "active_device_hours": 0.34213961216305605, "exit_code": 0}

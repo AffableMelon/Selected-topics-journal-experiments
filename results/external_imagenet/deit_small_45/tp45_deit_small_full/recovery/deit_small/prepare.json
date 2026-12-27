@@ -1,0 +1,17 @@
+{
+  "architecture": "deit_small",
+  "start_from": "pretrained",
+  "selected_seed": 2026,
+  "monitor_images": 10000,
+  "calibration_images": 1000,
+  "training_pool_images": 1271167,
+  "prior_epochs": 0.0,
+  "monitor_unrepaired_pct": 12.36,
+  "monitor_bn_recalibrated_pct": 12.36,
+  "repair": "least-squares reconstruction",
+  "reconstructed_layers": 24,
+  "reconstruction_seconds": 47.071803258000045,
+  "monitor_reconstructed_pct": 47.74,
+  "monitor_top1_pct": 47.74,
+  "seconds": 232.91625131700005
+}
