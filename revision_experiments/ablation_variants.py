@@ -52,6 +52,8 @@ class MethodSpec:
     guided_repair: bool = True
     hybrid: str = "none"  # "none", "swap", "de", "sa"
     deterministic_mask: bool = False
+    two_sided_penalty: bool = False
+    budget_centered_prior: bool = False
 
 
 METHOD_SPECS: dict[str, MethodSpec] = {
@@ -95,13 +97,15 @@ METHOD_SPECS: dict[str, MethodSpec] = {
     ),
     "ablation_a_standard_pbil": MethodSpec(
         name="ablation_a_standard_pbil",
-        label="(a) Standard PBIL (Soft Penalty)",
+        label="(a) Standard PBIL (Two-Sided Soft Penalty)",
         kind="eda",
         enforce_hard_cap=False,
         saliency_prior=False,
         hard_repair=False,
         guided_repair=False,
         hybrid="none",
+        two_sided_penalty=True,
+        budget_centered_prior=True,
     ),
     "ablation_b_pbil_hard_repair": MethodSpec(
         name="ablation_b_pbil_hard_repair",
@@ -111,17 +115,19 @@ METHOD_SPECS: dict[str, MethodSpec] = {
         saliency_prior=False,
         hard_repair=True,
         guided_repair=False,
-        hybrid="none",
+        hybrid="swap",
     ),
     "ablation_c_saliency_pbil_soft": MethodSpec(
         name="ablation_c_saliency_pbil_soft",
-        label="(c) Fisher-Saliency PBIL (Soft Penalty)",
+        label="(c) Fisher-Saliency PBIL (Two-Sided Soft)",
         kind="eda",
         enforce_hard_cap=False,
         saliency_prior=True,
         hard_repair=False,
         guided_repair=False,
         hybrid="none",
+        two_sided_penalty=True,
+        budget_centered_prior=True,
     ),
     "ablation_d_full_sg_pbil_ls": MethodSpec(
         name="ablation_d_full_sg_pbil_ls",
@@ -191,6 +197,44 @@ def filter_active_methods(
     return active
 
 
+def budget_centered_probs(
+    layout,
+    target_flops: int,
+    base_probs: np.ndarray | None = None,
+    *,
+    low: float = 0.05,
+    high: float = 0.95,
+) -> np.ndarray:
+    """Shift/scale initial Bernoulli probabilities so E[FLOPs(Bernoulli(p))] matches target_flops."""
+    bank_ids = layout.bank_ids
+    n_banks = len(layout.banks)
+
+    def _expected_flops(probs: np.ndarray) -> float:
+        mean_counts = np.bincount(bank_ids, weights=probs, minlength=n_banks)
+        return float(layout._lookup(mean_counts, layout._flops))
+
+    if base_probs is None:
+        lo, hi = float(low), float(high)
+        for _ in range(48):
+            mid = 0.5 * (lo + hi)
+            if _expected_flops(np.full(layout.dim, mid, dtype=np.float64)) < target_flops:
+                lo = mid
+            else:
+                hi = mid
+        return np.full(layout.dim, 0.5 * (lo + hi), dtype=np.float64)
+
+    base = np.asarray(base_probs, dtype=np.float64)
+    lo, hi = -0.5, 0.5
+    for _ in range(48):
+        mid = 0.5 * (lo + hi)
+        cand = np.clip(base + mid, low, high)
+        if _expected_flops(cand) < target_flops:
+            lo = mid
+        else:
+            hi = mid
+    return np.clip(base + 0.5 * (lo + hi), low, high)
+
+
 def run_method_search(
     method_name: str,
     problem,
@@ -201,6 +245,8 @@ def run_method_search(
     """Execute one search or baseline mask selection seed and return standardized results."""
     spec = METHOD_SPECS[method_name]
     problem.enforce_hard_cap = spec.enforce_hard_cap
+    if hasattr(problem, "two_sided_penalty"):
+        problem.two_sided_penalty = spec.two_sided_penalty
 
     if spec.kind == "baseline":
         baseline_map = {
@@ -226,6 +272,8 @@ def run_method_search(
         }
 
     init_probs = repair.init_probs if spec.saliency_prior else None
+    if spec.budget_centered_prior:
+        init_probs = budget_centered_probs(problem.layout, problem.flops_cap, init_probs)
     if not spec.hard_repair:
         repair_fn = None
     elif spec.guided_repair:
@@ -282,9 +330,12 @@ def run_method_search(
     empty_banks = int(np.sum(unconstrained_counts == 0))
     barrier_violations = int(np.sum(unconstrained_counts < repair.barrier))
     violates_cap = bool(unconstrained_flops > problem.flops_cap)
+    under_budget = bool(
+        spec.two_sided_penalty and unconstrained_flops < int(round(0.98 * problem.flops_cap))
+    )
     violation_ratio = float(max(0.0, (unconstrained_flops / float(problem.flops_cap)) - 1.0))
 
-    if violates_cap or empty_banks > 0 or barrier_violations > 0:
+    if violates_cap or under_budget or empty_banks > 0 or barrier_violations > 0:
         proj_rng = np.random.Generator(np.random.PCG64(int(seed) * 1009 + 7919))
         final_mask = repair.knapsack_random_repair(unconstrained, proj_rng)
         was_projected = True

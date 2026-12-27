@@ -322,6 +322,8 @@ def main(argv: list[str] | None = None) -> None:
                         "deterministic_mask": bool(spec.deterministic_mask),
                         "search_reused": bool(reused),
                         "enforce_hard_cap": bool(spec.enforce_hard_cap),
+                        "two_sided_penalty": bool(spec.two_sided_penalty),
+                        "budget_centered_prior": bool(spec.budget_centered_prior),
                         "soft_penalty_gamma": float(search_cfg.get("soft_penalty_gamma", 100.0)),
                         "evaluations_used": int(res["evaluations_used"]),
                         "budget_feasible_evaluations": int(feas["budget_feasible_evaluations"]),

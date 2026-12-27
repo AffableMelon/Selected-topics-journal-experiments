@@ -25,11 +25,13 @@ class RevisionPruningProblem(MaskedPruningProblem):
         *args,
         enforce_hard_cap: bool = True,
         soft_penalty_gamma: float = 100.0,
+        two_sided_penalty: bool = False,
         **kwargs,
     ):
         super().__init__(*args, **kwargs)
         self.enforce_hard_cap = bool(enforce_hard_cap)
         self.soft_penalty_gamma = float(soft_penalty_gamma)
+        self.two_sided_penalty = bool(two_sided_penalty)
         self.reset_eval_count()
 
     def reset_eval_count(self):
@@ -93,7 +95,8 @@ class RevisionPruningProblem(MaskedPruningProblem):
             if self.enforce_hard_cap:
                 penalized_score = raw_score
             else:
-                violation = max(0.0, (flops / float(self.flops_cap)) - 1.0)
+                rel_diff = (flops / float(self.flops_cap)) - 1.0
+                violation = abs(rel_diff) if self.two_sided_penalty else max(0.0, rel_diff)
                 penalized_score = raw_score - self.soft_penalty_gamma * violation
 
             scores[index] = penalized_score
