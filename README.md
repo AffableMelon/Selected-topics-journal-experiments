@@ -1,8 +1,8 @@
-# FLOPs-budgeted structural pruning on ImageNet-1k
+# Saliency-Guided Population-Based Incremental Learning for Structural Pruning Under a Hard FLOPs Budget
 
-Artifact for *Saliency-Guided Population-Based Incremental Learning for Structural Pruning Under a Hard FLOPs Budget*. See the [group roster and contribution evidence](CONTRIBUTIONS.md).
+Research code, reproducibility scripts, and experimental logs for *Saliency-Guided Population-Based Incremental Learning for Structural Pruning Under a Hard FLOPs Budget*. See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for author contributions and artifact links.
 
-The repository contains the custom binary PBIL and UMDA implementations, structural pruning operators, ImageNet data loader, Kaggle entry point, and a unified copy of the runs used in the paper.
+The repository contains the custom binary PBIL and UMDA implementations, Second-Order Fisher/Taylor saliency initialization, Fractional 0--1 Knapsack FLOPs projection with a hard layer-collapse barrier, ResNet-50 and DeiT-Small structural operators, dataset loaders, Kaggle notebooks, and archived per-seed experimental logs and statistical tables for Study~1 (ImageNet-1k) and Study~2 (CIFAR-100).
 
 ## Results and run counts
 
@@ -20,9 +20,7 @@ All **54,000** stochastic candidate evaluations respected the FLOPs cap. The mer
 - [Ablation table](results/tables/ablations.csv) and [ablation SVG](results/plots/ablation_comparison.svg)
 - [Two-epoch headline](results/tables/headline.csv), [ten-epoch recovery](results/tables/extended_recovery.csv), and [P4 frontier](results/plots/p4_frontier.svg)
 
-This is the Assignment 2 ImageNet submission repository.
-
-The archive consolidates completed runs from multiple sessions while retaining original seeds, settings, phases, and runtime records. The archived implementation digests identify the source used for those runs. New runs record the digest of this scoped release. [Archive provenance](results/source_archives.json) lists the source ZIP checksums. Dataset and checkpoint hashes are in [the original manifest](results/manifests/stage1.json). ImageNet-1k and pretrained weights are obtained separately.
+The archive consolidates completed runs from multiple sessions while retaining original seeds, settings, stages, and runtime records. The archived implementation digests identify the source used for those runs. New runs record the digest of the current repository state. [Archive provenance](results/source_archives.json) lists the source ZIP checksums. Dataset and checkpoint hashes are in [the original manifest](results/manifests/stage1.json). ImageNet-1k and pretrained weights are obtained separately.
 
 ## Run in Kaggle
 
@@ -69,25 +67,25 @@ The report checks for the complete paper schedule. During an interrupted run, in
 | `src/eda/` | Custom optimizers and search operators |
 | `src/problems/` | Model layouts, structural slicing, FLOPs accounting, budget repair, and masked fitness |
 | `src/baselines/` | L1-Pruning baseline |
-| `experiments/` | ImageNet loader, benchmark runner, validation, recovery, and configurations |
-| `publication/` | One entry point for reproducing, collecting, and auditing the paper experiments |
-| `revision_experiments/` | Phase 2 CIFAR-100 revision pipeline (Fisher/Taylor saliency, Knapsack projection, SOTA baselines, ablations, DE/SA hybrids, Wilcoxon/Holm stats) |
-| `results/` | Merged raw logs, provenance, recovery outputs, tables, and SVGs |
+| `experiments/` | ImageNet loader, benchmark runner, external Torch-Pruning baseline notebooks (`experiments/notebooks/`), recovery, and configs |
+| `publication/` | Unified entry point for reproducing, collecting, and auditing the ImageNet-1k experiments |
+| `revision_experiments/` | Study 2 CIFAR-100 benchmark pipeline (Fisher/Taylor saliency, Knapsack projection, SOTA baselines, equal-budget ablations, DE/SA hybrids, $\times 8$ alignment latency, Wilcoxon/Holm stats) |
+| `results/` | Merged ImageNet-1k logs, external Torch-Pruning (`GroupTaylor+DepGraph`) baseline logs (`results/external_imagenet/`), provenance, tables, and plots (`results/plots/`) |
 
-## Phase 2 Revision (`revision_experiments/`)
+## Study 2: Multi-Target Benchmark, Ablations, and Channel Alignment (`revision_experiments/`)
 
-See [the Kaggle T4 runbook](revision_experiments/KAGGLE_RUNBOOK.md) for the multi-session CIFAR-100 revision benchmark addressing Phase 2 feedback:
+See [the Kaggle T4 runbook](revision_experiments/KAGGLE_RUNBOOK.md) for the multi-session CIFAR-100 experimental workflow:
 
 - **Second-Order Taylor / Fisher Saliency & Hard Knapsack Projection:** [second_order_saliency.py](revision_experiments/second_order_saliency.py) computes coupled-bank $|g_j| + \frac{1}{2}\mathbb{E}[g_j^2]$ saliency; [binary_budget.py](src/eda/binary_budget.py) and [pruning_repair.py](src/problems/pruning_repair.py) apply fractional 0–1 Knapsack FLOPs projection with a hard layer-collapse barrier (`min_bank_counts`).
 - **Experiment A (SOTA Baselines, 15 seeds):** Compares `sg_pbil_ls` against `random_pruning`, `fpgm`, `taylor_depgraph`, and `lamp` at 30%, 50%, and 70% FLOPs reduction on `resnet50` and `deit_small`.
-- **Experiment B (4-Row Component Ablation, 15 seeds):** Isolates uniform vs. Fisher-saliency init and soft FLOPs penalty vs. hard Knapsack repair at 50% FLOPs reduction.
+- **Experiment B (Equal-Budget 4-Row Component Ablation, 15 seeds):** Evaluates uniform vs. Fisher-saliency init and two-sided soft FLOPs penalty vs. hard Knapsack repair under matched FLOPs caps at 50% reduction (raw logs archived in `revision_experiments/revision_results/stage2_exp_b/`).
 - **Experiment C (Hybridization Ablation, 15 seeds):** Compares `PBIL_DE` (`DE/rand/1/bin`) and `PBIL_SA` (`SA`) in [hybrids.py](src/eda/hybrids.py) against `sg_pbil_ls` at 70% FLOPs reduction.
-- **Statistical Reporting:** [stage3_aggregate_and_stats.py](revision_experiments/stage3_aggregate_and_stats.py) verifies SHA-256 manifests and exports Mean ± SD, paired Wilcoxon + Holm-Bonferroni $p$-values, and Win/Tie/Loss LaTeX/CSV tables (`summary_exp_a.tex`, `summary_exp_b.tex`, `summary_exp_c_hybrid.tex`, `win_tie_loss.tex`).
+- **Hardware-Aligned Widths ($\times 8$) T4 Latency:** [channel_alignment_latency.py](revision_experiments/channel_alignment_latency.py) snaps surviving ResNet-50 channel counts to multiples of 8 under each FLOPs cap and benchmarks T4 inference latency against unaligned and dense models (`revision_experiments/revision_results/channel_alignment/`).
+- **External ImageNet-1k Baseline (45% FLOPs):** Torch-Pruning 1.6.1 (`GroupTaylor+DepGraph`) notebooks for ResNet-50 and DeiT-Small under the matched 10-epoch recovery recipe are in `experiments/notebooks/`, with JSON/CSV evaluation records in `results/external_imagenet/`.
+- **Statistical Reporting & Plots:** [stage3_aggregate_and_stats.py](revision_experiments/stage3_aggregate_and_stats.py) verifies SHA-256 manifests and exports Mean ± SD, paired Wilcoxon + Holm-Bonferroni $p$-values, and Win/Tie/Loss summaries (`revision_experiments/revision_results/stage3_v2/`), alongside the Study 2 frontier plot in [study2_frontier.png](results/plots/study2_frontier.png).
 
 The optimizer is custom Python/NumPy code. PyTorch and timm provide the models and execution. SciPy is used for statistical reporting.
 
-## Submission and availability
+## Reproducibility and Archival Availability
 
-The detailed paper guideline asks for an artifact availability statement. Use the confirmed GitHub URL and a release or commit ID. Add a DOI only if the artifact is deposited with an archival service.
-
-The Assignment 2 submission checklist also calls for source code, dataset loaders, and 30-run logs in the group's GitHub Classroom repository, plus the roster/contribution matrix and a separate editable Overleaf link. Push the Git history to the group's assigned remote to retain authorship. See the [rubric evidence map](SUBMISSION.md) for the covered items and remaining submission tasks.
+All search operators, pruning problems, dataset loaders, Kaggle notebooks, SHA-256 manifests, and per-seed evaluation logs required to audit or reproduce the reported experiments are included in this repository (large `.pt`/`.pth`/`.safetensors` weights and raw dataset archives are omitted and referenced by SHA-256 digest). Cite this repository using its release tag and archival DOI once minted.

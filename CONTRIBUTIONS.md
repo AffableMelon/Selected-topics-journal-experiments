@@ -1,6 +1,6 @@
-# Assignment 2 group roster and contribution matrix
+# Author contributions and repository index
 
-| Group member | Confirmed Assignment 2 contribution | Commit or artifact link |
+| Author | Repository contribution | Commit or artifact link |
 |---|---|---|
 | Binyam Abrha | Kaggle notebook, ImageNet-1k data loader, benchmark configuration, Colab/Kaggle runner, and reproduction entry point | [Kaggle notebook](notebooks/Kaggle.ipynb), [ImageNet loader](experiments/imagenet_data.py), [benchmark settings](experiments/configs/imagenet_benchmark.json), [Kaggle benchmark runner](experiments/run_colab_benchmark.py), [reproduction entry point](publication/reproduce.py) |
 | Kibreab Chanyalew | Custom PBIL, UMDA, guided hybrid variants, fixed-generation swap local search, and benchmark method setup | [EDA loop](src/eda/base_eda.py), [PBIL](src/eda/pbil.py), [UMDA](src/eda/umda.py), [guided variants](src/eda/hybrids.py), [local search](src/eda/local_search.py), [benchmark method setup](experiments/run_final_benchmark.py) |

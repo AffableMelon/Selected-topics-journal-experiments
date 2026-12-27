@@ -503,7 +503,7 @@ def main(argv=None):
     args.output.mkdir(parents=True, exist_ok=True)
     cache = args.resnet_checkpoint.resolve().parent
     gpu_tag = os.environ.get("CUDA_VISIBLE_DEVICES", "0").replace(",", "_")
-    with (cache / f".assignment2_cuda_{gpu_tag}.lock").open("a") as lock:
+    with (cache / f".sgpbil_cuda_{gpu_tag}.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:

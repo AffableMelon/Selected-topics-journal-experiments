@@ -403,7 +403,7 @@ def report(output, manifest, cells, logs, main, ablation, suffix, headline=None)
     passed_proxy = int(((proposed["ΔTop-1 (pp)"] >= -P4_MAX_DROP_PP)
                         & (proposed["FLOPs ↓ (%)"] >= P4_MIN_FLOPS_REDUCTION_PCT)).sum())
     p_table, p4_rows = p_condition_tables(manifest, logs, headline)
-    title = "Assignment 2 structural pruning · seed-01 smoke verification" if config["smoke_test"] else "Assignment 2 final experimental summary"
+    title = "SG-PBIL-LS structural pruning · seed-01 smoke verification" if config["smoke_test"] else "SG-PBIL-LS final experimental summary"
     line = [
         f"# {title}", "",
         f"Validated {len(flat)} run logs across {len(cells)} cells on {config['device'].upper()}. "

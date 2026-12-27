@@ -1,4 +1,4 @@
-"""Pure-NumPy unit tests for Phase 2 Knapsack projection, collapse barrier, and DE/SA hybrids."""
+"""Pure-NumPy unit tests for Knapsack projection, collapse barrier, and DE/SA hybrids."""
 
 from __future__ import annotations
 
