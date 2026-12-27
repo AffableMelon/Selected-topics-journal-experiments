@@ -452,3 +452,60 @@ def test_end_to_end_stage0_to_stage3_smoke_cli(tmp_path):
     assert (s3_dir / "summary_exp_a.tex").is_file()
     assert (s3_dir / "summary_exp_b.tex").is_file()
     assert (s3_dir / "win_tie_loss.tex").is_file()
+
+
+def test_equal_budget_ablation_and_channel_alignment_resnet50():
+    from revision_experiments.ablation_variants import METHOD_SPECS, budget_centered_probs
+    from revision_experiments.channel_alignment_latency import (
+        align_mask_to_multiple,
+        verify_resnet_conv_alignment,
+    )
+
+    torch.manual_seed(0)
+    model = build_cifar100_backbone("resnet50", pretrained=False)
+    batch = (torch.randn(4, 3, 64, 64), torch.tensor([0, 1, 2, 3]))
+    problem = RevisionPruningProblem(
+        "resnet50",
+        0.50,
+        calibration_batches=[batch],
+        validation_batches=[batch],
+        model=model,
+        class_indices=torch.arange(100),
+        max_evals=40,
+        device="cpu",
+        input_size=64,
+        two_sided_penalty=True,
+        soft_penalty_gamma=100.0,
+    )
+    repair = PruningRepair(problem, min_bank_ratio=0.05)
+
+    p_centered = budget_centered_probs(problem.layout, problem.flops_cap, None)
+    mean_counts = np.bincount(problem.layout.bank_ids, weights=p_centered, minlength=len(problem.layout.banks))
+    expected_flops = problem.layout._lookup(mean_counts, problem.layout._flops)
+    assert abs(expected_flops / problem.flops_cap - 1.0) < 0.01
+
+    assert METHOD_SPECS["ablation_a_standard_pbil"].two_sided_penalty
+    assert METHOD_SPECS["ablation_b_pbil_hard_repair"].hybrid == "swap"
+    assert METHOD_SPECS["ablation_c_saliency_pbil_soft"].budget_centered_prior
+
+    search_cfg = {
+        "max_evals": 40,
+        "pop_size": 20,
+        "selection_ratio": 0.3,
+        "learning_rate": 0.15,
+        "mutation_prob": 0.02,
+        "mutation_shift": 0.05,
+        "ls_top_k": 1,
+        "ls_budget_fraction": 0.2,
+        "ls_max_scans_per_generation": 1,
+    }
+    res_a = run_method_search("ablation_a_standard_pbil", problem, repair, search_cfg, seed=1)
+    assert problem.flops(res_a["final_mask"]) <= problem.flops_cap
+    assert problem.flops(res_a["final_mask"]) >= 0.98 * problem.flops_cap
+
+    aligned = align_mask_to_multiple(res_a["final_mask"], problem.layout, problem.flops_cap, multiple=8)
+    assert problem.flops(aligned) <= problem.flops_cap
+    aligned_model = problem.build_model(aligned)
+    check = verify_resnet_conv_alignment(aligned_model, multiple=8)
+    assert check["all_aligned"]
+
