@@ -1,0 +1,3 @@
+revision_experiments/revision_results/**/*.csv -text
+revision_experiments/revision_results/**/*.json -text
+revision_experiments/revision_results/**/*.sha256 -text
